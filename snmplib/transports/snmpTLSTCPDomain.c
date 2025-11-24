@@ -779,7 +779,6 @@ netsnmp_tlstcp_open_client(netsnmp_transport *t)
         snmp_increment_statistic(STAT_TLSTM_SNMPTLSTMSESSIONOPENERRORS);
         snmp_log(LOG_ERR, "tlstcp: failed to create a SSL connection\n");
         SSL_shutdown(ssl);
-        BIO_free(bio);
         return NULL;
     }
 
@@ -790,7 +789,6 @@ netsnmp_tlstcp_open_client(netsnmp_transport *t)
     if (rc <= 0) {
         snmp_increment_statistic(STAT_TLSTM_SNMPTLSTMSESSIONOPENERRORS);
         snmp_log(LOG_ERR, "tlstcp: failed to ssl_connect\n");
-        BIO_free(bio);
         return NULL;
     }
 
@@ -844,7 +842,6 @@ netsnmp_tlstcp_open_client(netsnmp_transport *t)
         snmp_increment_statistic(STAT_TLSTM_SNMPTLSTMSESSIONUNKNOWNSERVERCERTIFICATE);
         snmp_log(LOG_ERR, "tlstcp: failed to verify ssl certificate\n");
         SSL_shutdown(ssl);
-        BIO_free(bio);
         return NULL;
     }
 
